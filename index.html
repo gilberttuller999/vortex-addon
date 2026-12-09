@@ -115,6 +115,28 @@
   .tags span{font-size:.88rem;font-weight:600;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
   .fine{text-align:center;color:var(--muted);font-size:.78rem;margin-top:22px}
 
+  /* Top 100 PS2 */
+  .top100{margin-top:26px;background:var(--card);border:1px solid rgba(255,215,0,.3);border-radius:20px;padding:22px 18px}
+  @media(min-width:800px){.top100{padding:28px 30px}}
+  .top100 h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:1.2rem;margin-bottom:14px}
+  .top100 h3 small{flex-basis:100%;font-size:.82rem;color:var(--muted);font-weight:600}
+  .search{display:flex;align-items:center;gap:10px;background:#0e1530;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:0 14px}
+  .search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.18)}
+  .search input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--text);font:inherit;font-size:1rem;padding:14px 0}
+  .search input::placeholder{color:#6f7899}
+  .search-count{font-size:.82rem;color:var(--muted);margin:8px 2px 10px;min-height:1.2em}
+  .glist{list-style:none;display:grid;gap:6px}
+  @media(min-width:640px){.glist{grid-template-columns:repeat(2,1fr);column-gap:14px}}
+  @media(min-width:1000px){.glist{grid-template-columns:repeat(3,1fr)}}
+  .glist li{display:flex;align-items:center;gap:10px;background:#0e1530;border-radius:10px;padding:9px 12px;font-size:.92rem;font-weight:600}
+  .glist .num{flex:none;min-width:30px;font-size:.75rem;font-weight:900;color:var(--gold)}
+  .glist mark{background:rgba(0,229,255,.25);color:var(--text);border-radius:3px}
+  .show-all{margin-top:12px}
+  .no-game{background:#0e1530;border:1px dashed rgba(0,229,255,.5);border-radius:14px;padding:16px;display:grid;gap:12px;justify-items:start}
+  .no-game p{font-size:.95rem}
+  .g-note{font-size:.85rem;color:var(--muted);margin-top:14px}
+  .g-note a{color:var(--cyan)}
+
   /* Packages */
   .pkg-grid{display:grid;gap:18px;align-items:stretch}
   @media(min-width:900px){.pkg-grid{grid-template-columns:repeat(3,1fr)}}
@@ -318,6 +340,21 @@
         <h3><span class="chip psp">PSP</span> PSP Hits</h3>
         <div class="tags"><span>Bloody Roar</span><span>Tekken 6</span><span>God of War: Chains of Olympus</span><span>NBA 2K</span><span>Monster Hunter</span><span>Naruto</span></div>
       </div>
+    </div>
+    <div class="top100" id="top100">
+      <h3><span class="chip ps2">PS2</span> Top 100 PS2 Games <small>Kasama sa 5,000+ PS2 games (Package B at C)</small></h3>
+      <div class="search">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="gameSearch" placeholder="Hanapin ang laro… (hal. GTA, Guitar Hero, SSX)" autocomplete="off" aria-label="Hanapin ang PS2 game">
+      </div>
+      <p class="search-count" id="searchCount"></p>
+      <ol class="glist" id="gameList"></ol>
+      <div class="no-game" id="noGame" hidden>
+        <p>Wala sa Top 100 ang <b id="noGameQ"></b>? Baka kasama ito sa 5,000+ PS2 games. <b>I-message mo kami</b> at iche-check namin.</p>
+        <a class="btn btn-ghost js-m" data-pkg="GAME" href="#"><svg class="msgr"><use href="#m"/></svg>Itanong sa Messenger</a>
+      </div>
+      <button type="button" class="btn btn-ghost btn-block show-all" id="showAll">Ipakita ang lahat ng 100 games ↓</button>
+      <p class="g-note">⚡ May mga mabigat na laro (hal. Gran Turismo, GTA, God of War) na kailangan ng mas malakas na phone. <a href="#phone-model">I-check muna ang specs ng phone mo.</a> Ang Guitar Hero ay nilalaro gamit ang controller.</p>
     </div>
     <p class="fine">Ang mga pangalan at larawan ng laro ay pag-aari ng kani-kanilang may-ari.</p>
   </div>
@@ -560,6 +597,38 @@ var MAX_VIDEOS = 6, MAX_SHOTS = 30;
     }, {threshold:0.35});
     clips.forEach(function(v){ io.observe(v); });
   } else clips.forEach(function(v){ v.autoplay = true; v.play(); });
+
+  // Top 100 PS2 games: search + show all
+  var TOP_PS2 = ["Grand Theft Auto: San Andreas","God of War II","God of War","Tekken 5","Dragon Ball Z: Budokai Tenkaichi 3","Resident Evil 4","Need for Speed: Most Wanted","Bully","Grand Theft Auto: Vice City","Naruto Shippuden: Ultimate Ninja 5","Devil May Cry 3: Dante's Awakening","Mortal Kombat: Shaolin Monks","WWE SmackDown! Here Comes the Pain","Def Jam: Fight for NY","Downhill Domination","Need for Speed: Underground 2","Shadow of the Colossus","Final Fantasy X","Kingdom Hearts II","The Warriors","Urban Reign","God Hand","Spider-Man 2","Bloody Roar 4","Tekken Tag Tournament","Gran Turismo 4","Midnight Club 3: DUB Edition Remix","Burnout 3: Takedown","NBA Street Vol. 2","Pro Evolution Soccer 6 (PES 6)","BLACK","Metal Gear Solid 3: Snake Eater","Prince of Persia: The Sands of Time","Dragon Ball Z: Budokai 3","Tekken 4","Grand Theft Auto III","Grand Theft Auto: Liberty City Stories","Grand Theft Auto: Vice City Stories","WWE SmackDown vs. Raw 2007","WWE SmackDown vs. Raw 2011","WWE SmackDown vs. Raw 2006","Final Fantasy XII","Kingdom Hearts","Persona 4","Silent Hill 2","Devil May Cry","Onimusha 3: Demon Siege","Ultimate Spider-Man","The Incredible Hulk: Ultimate Destruction","The Simpsons: Hit & Run","Scarface: The World Is Yours","Total Overdose","The Punisher","Bloody Roar 3","Mortal Kombat: Armageddon","Mortal Kombat: Deception","Soulcalibur III","Capcom vs. SNK 2","One Piece: Grand Adventure","Naruto: Uzumaki Chronicles","Need for Speed: Underground","Gran Turismo 3: A-Spec","Burnout Revenge","Tony Hawk's Underground 2","Tony Hawk's Pro Skater 4","NBA Street V3","NBA 2K12","NBA Live 06","FIFA Street 2","Twisted Metal: Black","Crash Nitro Kart","Crash Tag Team Racing","Guitar Hero III: Legends of Rock","Guitar Hero II","Final Fantasy X-2","Persona 3 FES","Dragon Quest VIII: Journey of the Cursed King","Rogue Galaxy","Suikoden V","Tales of the Abyss","Shin Megami Tensei III: Nocturne","Dark Cloud 2","Okami","Onimusha 2: Samurai's Destiny","Shadow of Rome","Resident Evil Code: Veronica X","Silent Hill 3","Fatal Frame II: Crimson Butterfly","Metal Gear Solid 2: Sons of Liberty","Medal of Honor: Frontline","Hitman: Blood Money","Ratchet & Clank: Up Your Arsenal","Ratchet & Clank: Going Commando","Jak and Daxter: The Precursor Legacy","Jak 3","Sly 2: Band of Thieves","Crash Bandicoot: The Wrath of Cortex","SSX Tricky","Champions of Norrath","Baldur's Gate: Dark Alliance"];
+  var SHORT = 20, showAllOn = false;
+  var gList = document.getElementById('gameList'), gInput = document.getElementById('gameSearch');
+  var gCount = document.getElementById('searchCount'), gBtn = document.getElementById('showAll');
+  var noGame = document.getElementById('noGame');
+  function norm(t){ return t.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+  var ALIAS = {gta:'grand theft auto', pes:'pro evolution soccer', dbz:'dragon ball z', mk:'mortal kombat', nfs:'need for speed', re:'resident evil', gt:'gran turismo', ff:'final fantasy', mgs:'metal gear solid', dmc:'devil may cry', gow:'god of war', smackdown:'smackdown'};
+  function renderGames(){
+    var raw = gInput.value.trim(), q = norm(raw);
+    var words = q ? q.split(' ').map(function(w){ return ALIAS[w] || w; }) : [];
+    var hits = TOP_PS2.map(function(n,i){ return {n:n, i:i+1}; }).filter(function(g){
+      var t = norm(g.n); return words.every(function(w){ return t.indexOf(w) !== -1; });
+    });
+    var list = (q || showAllOn) ? hits : hits.slice(0, SHORT);
+    gList.innerHTML = list.map(function(g){
+      var name = esc(g.n);
+      if (q && words.length === 1 && !ALIAS[q]) {
+        var idx = g.n.toLowerCase().indexOf(raw.toLowerCase());
+        if (idx > -1) name = esc(g.n.slice(0,idx)) + '<mark>' + esc(g.n.slice(idx, idx+raw.length)) + '</mark>' + esc(g.n.slice(idx+raw.length));
+      }
+      return '<li><span class="num">#'+g.i+'</span><span>'+name+'</span></li>';
+    }).join('');
+    noGame.hidden = !(q && hits.length === 0);
+    document.getElementById('noGameQ').textContent = '"' + raw + '"';
+    gBtn.hidden = !!q || showAllOn;
+    gCount.textContent = q ? (hits.length ? hits.length + ' laro ang nahanap para sa "' + raw + '"' : '') : (showAllOn ? 'Lahat ng 100 games' : 'Top 20 ang nakikita. Mag-search o pindutin ang "Ipakita ang lahat".');
+  }
+  gInput.addEventListener('input', renderGames);
+  gBtn.addEventListener('click', function(){ showAllOn = true; renderGames(); });
+  renderGames();
 
   // FAQ accordion
   document.querySelectorAll('.faq-q').forEach(function(q){
