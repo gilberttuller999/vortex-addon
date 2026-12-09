@@ -128,7 +128,11 @@
   .pkg li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:900;background:rgba(0,229,255,.15);color:var(--cyan)}
   .pkg.best{border:2px solid var(--gold);background:linear-gradient(180deg,rgba(255,215,0,.1),var(--card) 45%);box-shadow:0 20px 60px rgba(255,215,0,.16)}
   @media(min-width:900px){.pkg.best{transform:translateY(-10px)}}
-  @media(max-width:899px){.pkg.best{order:-1}}
+  .best-jump{display:flex;width:max-content;max-width:100%;margin:-12px auto 30px;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:.92rem;color:var(--gold);background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.45);padding:10px 16px;border-radius:999px;text-align:center}
+  .best-jump:hover{background:rgba(255,215,0,.18)}
+  @media(min-width:900px){.best-jump{display:none}}
+  .pkg.best:target{animation:glow 1.6s ease 2}
+  @keyframes glow{50%{box-shadow:0 0 0 6px rgba(255,215,0,.45),0 20px 60px rgba(255,215,0,.3)}}
   .pkg.best li::before{background:rgba(255,215,0,.18);color:var(--gold)}
   .ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--gold);color:#0B1021;font-size:.75rem;font-weight:900;letter-spacing:.06em;padding:7px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(255,215,0,.4)}
   .best-tag{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:700;color:var(--gold)}
@@ -184,8 +188,13 @@
   /* Final CTA */
   .final{text-align:center;background:radial-gradient(ellipse 70% 80% at 50% 0%,rgba(255,215,0,.14),transparent 70%),var(--bg2)}
   .final .btn{font-size:1.1rem;padding:18px 30px}
-  .steps{display:grid;gap:12px;max-width:760px;margin:0 auto 28px;text-align:left}
-  @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .steps{display:grid;gap:12px;max-width:1000px;margin:0 auto 28px;text-align:left}
+  @media(min-width:640px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1000px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .benefit.wide{grid-column:1/-1;display:flex;gap:16px;align-items:center;border-color:rgba(0,229,255,.35);background:linear-gradient(135deg,rgba(0,229,255,.1),var(--card))}
+  .benefit.wide .ico{flex:none;margin-bottom:0}
+  .order-note{max-width:760px;margin:0 auto 24px;font-size:.9rem;color:var(--muted)}
+  .order-note b{color:var(--text)}
   .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
   .step .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#0B1021;font-weight:900;margin-bottom:8px}
   .step p{font-size:.92rem;color:var(--muted)} .step p b{color:var(--text)}
@@ -261,6 +270,7 @@
       <div class="card benefit"><div class="ico">🚫</div><h3>Premium App, Walang Ads</h3><p>Diretso laro. Walang nakakainis na ads na sumisingit habang naglalaro ka.</p></div>
       <div class="card benefit"><div class="ico">🧭</div><h3>Easy Step-by-Step Setup</h3><p>May tutorial na susundan mo lang, hakbang-hakbang. Kahit hindi techy, kaya mo itong i-setup.</p></div>
       <div class="card benefit"><div class="ico">🕹️</div><h3>Libu-libong Classic Games</h3><p>2,500+ PSP games at 5,000+ PS2 games, depende sa package na pipiliin mo.</p></div>
+      <div class="card benefit wide"><div class="ico">📴</div><div><h3>PS2 Kahit Walang Internet</h3><p>Pagka-download, pwede nang laruin ang PS2 games kahit offline. Walang load o WiFi na kailangan. Swak sa biyahe, probinsya o brownout.</p></div></div>
     </div>
 
     <div class="ctrl">
@@ -319,6 +329,7 @@
     <span class="eyebrow">Pumili ng package</span>
     <h2>Packages para sa <span class="gold">Vortex Owners</span></h2>
     <p class="sub">Isang bayad lang. Pumili ayon sa specs ng phone o tablet mo.<br><small>Paalala: hindi kasama ang USB OTG adapter na kailangan para sa Vortex receiver.</small></p>
+    <a class="best-jump" href="#package-c">⭐ Pinakasulit: Package C (PSP + PS2) sa ₱999 ↓</a>
 
     <div class="pkg-grid">
       <div class="pkg">
@@ -332,20 +343,20 @@
         <span class="lbl">PACKAGE B</span>
         <h3>PS2 App Only</h3>
         <div class="price">₱799</div>
-        <ul><li>Premium Account / No Ads</li><li>For mid/high-specs Android phone/tablet</li><li>2-Player PS2 Supported</li><li>Easy Tutorial Setup Guide</li><li>5,000+ Ready-to-Download PS2 Games</li></ul>
+        <ul><li>Premium Account / No Ads</li><li>For mid/high-specs Android phone/tablet</li><li>2-Player PS2 Supported</li><li>Pwedeng laruin offline (walang internet)</li><li>Easy Tutorial Setup Guide</li><li>5,000+ Ready-to-Download PS2 Games</li></ul>
         <a class="btn btn-ghost btn-block js-m" data-pkg="B" href="#"><svg class="msgr"><use href="#m"/></svg>Order Package B sa Messenger</a>
       </div>
-      <div class="pkg best">
+      <div class="pkg best" id="package-c" style="scroll-margin-top:40px">
         <span class="ribbon">LIMITED OFFER • SAVE ₱299</span>
         <span class="lbl">PACKAGE C • BEST VALUE</span>
         <h3>Full Bundle (Package A + Package B)</h3>
         <div class="price"><span class="was">₱1,298</span>₱999</div>
         <span class="best-tag">★ Pinakasulit: PSP + PS2 sa isang bayad</span>
-        <ul><li>Full access to both PSP (2,500+ games) &amp; PS2 (5,000+ games)</li><li>Premium Account / No Ads</li><li>2-Player PS2 Supported</li><li>Easy Tutorial Setup Guide</li></ul>
+        <ul><li>Full access to both PSP (2,500+ games) &amp; PS2 (5,000+ games)</li><li>Premium Account / No Ads</li><li>2-Player PS2 Supported</li><li>PS2 pwedeng laruin offline (walang internet)</li><li>Easy Tutorial Setup Guide</li></ul>
         <a class="btn btn-gold btn-block js-m" data-pkg="C" href="#"><svg class="msgr"><use href="#m"/></svg>Order Full Bundle sa Messenger</a>
       </div>
     </div>
-    <p class="how">Pag-click mo ng button, babalik ka sa Messenger. <b>I-type lang ang "Package A", "B" o "C"</b> at ang model ng phone o tablet mo, at aasikasuhin ka namin.</p>
+    <p class="how">Pag-click mo ng button, babalik ka sa Messenger. <b>I-type lang ang "Package A", "B" o "C"</b> at ang model ng phone o tablet mo. Pagkabayad, i-send ang payment screenshot at email mo, at <b>ise-send namin sa email mo ang download access</b>.</p>
   </div>
 </section>
 
@@ -412,7 +423,9 @@
       <div class="faq-item"><button class="faq-q" aria-expanded="false">May ads ba ang app at mahirap ba i-setup?<span class="pm">+</span></button>
         <div class="faq-a"><p>Walang ads, dahil premium account ang kasama sa lahat ng package. Madali rin ang setup: may Easy Tutorial Setup Guide na susundan mo lang, at nandito kami sa Messenger kung may tanong ka.</p></div></div>
       <div class="faq-item"><button class="faq-q" aria-expanded="false">Paano ako mag-o-order?<span class="pm">+</span></button>
-        <div class="faq-a"><p>Pindutin ang kahit anong <b>"Order sa Messenger"</b> button. Babalik ka sa chat natin sa Messenger, doon mo i-type ang package na gusto mo at ang model ng phone o tablet mo.</p></div></div>
+        <div class="faq-a"><p>Pindutin ang kahit anong <b>"Order sa Messenger"</b> button at i-type ang package na gusto mo at ang model ng phone o tablet mo. Ibibigay namin ang payment details. Pagkabayad, <b>i-send ang payment screenshot at ang email address mo</b> sa Messenger. Pagka-confirm namin ng bayad, <b>ise-send sa email mo ang access</b> para ma-download ang PS2 at PSP app, kasama ang setup guide.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Kailangan ba ng internet para maglaro ng PS2?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Kailangan lang ng internet para ma-download ang app at ang mga laro. Pagka-download, <b>pwede nang laruin ang PS2 games kahit offline</b>, walang load o WiFi. Swak sa biyahe, probinsya o brownout.</p></div></div>
     </div>
   </div>
 </section>
@@ -422,12 +435,14 @@
   <div class="wrap">
     <span class="eyebrow">Handa ka na?</span>
     <h2>Mag-order sa <span class="gold">Messenger</span></h2>
-    <p class="sub">Tatlong hakbang lang.</p>
+    <p class="sub">Apat na madaling hakbang.</p>
     <div class="steps">
-      <div class="step"><span class="n">1</span><p><b>Pindutin ang button sa ibaba.</b> Babalik ka sa chat natin sa Messenger.</p></div>
-      <div class="step"><span class="n">2</span><p><b>I-type ang package</b> (A, B o C) at ang model ng phone o tablet mo.</p></div>
-      <div class="step"><span class="n">3</span><p><b>Hintayin ang reply namin</b> para sa bayad at sa setup guide.</p></div>
+      <div class="step"><span class="n">1</span><p><b>Mag-message sa Messenger.</b> Pindutin ang button sa ibaba at i-type ang package (A, B o C) at ang model ng phone o tablet mo.</p></div>
+      <div class="step"><span class="n">2</span><p><b>Magbayad.</b> Ibibigay namin sa Messenger ang payment details.</p></div>
+      <div class="step"><span class="n">3</span><p><b>I-send ang payment screenshot</b> at ang <b>email address</b> mo sa Messenger.</p></div>
+      <div class="step"><span class="n">4</span><p><b>Check ang email mo.</b> Pagka-confirm ng bayad, ise-send namin sa email mo ang access para ma-download ang PS2 at PSP app, kasama ang setup guide.</p></div>
     </div>
+    <p class="order-note">📧 Siguraduhing <b>tama ang email</b> na ibibigay mo. Kung wala sa Inbox, i-check din ang <b>Spam</b> o <b>Promotions</b> folder.</p>
     <a class="btn btn-gold js-m" data-pkg="ANY" href="#"><svg class="msgr"><use href="#m"/></svg>Bumalik sa Messenger para Mag-order</a>
   </div>
 </section>
